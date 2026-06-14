@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-top">
+            <h1>Мій ToDo Список</h1>
+            <button id="themeToggle" class="theme-btn">🌙</button>
+        </div>
+
+        <div class="dashboard">
+            <div class="stat-box">Всього: <span id="totalTasks">0</span></div>
+            <div class="stat-box">Виконано: <span id="completedTasks">0</span></div>
+            <div class="stat-box">Залишилось: <span id="pendingTasks">0</span></div>
+            <div class="progress-bar"><div class="progress" id="progressBar"></div></div>
+        </div>
+
+        <div class="filters">
+            <select id="filterCategory" style="flex: 1;">
+                <option value="all">Усі категорії</option>
+                <option value="Без категорії">Без категорії</option>
+                <option value="Дім">Дім</option>
+                <option value="Робота">Робота</option>
+                <option value="Навчання">Навчання</option>
+            </select>
+            <select id="filterStatus" style="flex: 1;">
+                <option value="all">Усі статуси</option>
+                <option value="pending">Невиконані</option>
+                <option value="completed">Виконані</option>
+            </select>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Що потрібно зробити?">
+            <select id="categoryInput">
+                <option value="Без категорії" selected>📁 Без категорії</option>
+                <option value="Дім">🏠 Дім</option>
+                <option value="Робота">💼 Робота</option>
+                <option value="Навчання">📚 Навчання</option>
+            </select>
+            <input type="date" id="dateInput" title="Дедлайн">
+            <select id="priorityInput">
+                <option value="low">🟢 Низький</option>
+                <option value="medium">🟠 Середній</option>
+                <option value="high">🔴 Високий</option>
+            </select>
+            <button class="add-btn" onclick="addTask()">Додати</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

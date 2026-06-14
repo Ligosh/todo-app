@@ -1,0 +1,157 @@
+:root {
+    --bg-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #333333;
+    --input-bg: #ffffff;
+    --input-border: #cccccc;
+    --item-bg: #f9f9f9;
+    --accent-color: #007bff;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --input-bg: #2d2d2d;
+    --input-border: #444444;
+    --item-bg: #2d2d2d;
+    --accent-color: #339af0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+    padding-bottom: 50px;
+    margin: 0;
+    transition: background-color 0.3s ease;
+}
+
+.container {
+    background: var(--container-bg);
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    width: 750px; /* Зробили ширше для нових елементів */
+    transition: background-color 0.3s ease;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.theme-btn { background: none; border: none; font-size: 24px; cursor: pointer; }
+
+/* Статистика */
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--item-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid var(--input-border);
+}
+
+.stat-box {
+    flex: 1;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--input-border);
+    border-radius: 6px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: var(--accent-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Фільтри та ввід */
+.filters, .input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+#searchInput { flex: 2; }
+#taskInput { flex: 2; }
+
+.add-btn {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.add-btn:hover { background-color: #218838; }
+
+ul { list-style: none; padding: 0; }
+
+li {
+    background: var(--item-bg);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--input-border);
+    transition: opacity 0.3s ease;
+}
+
+li.priority-high { border-left: 5px solid #dc3545; }
+li.priority-medium { border-left: 5px solid #fd7e14; }
+li.priority-low { border-left: 5px solid #28a745; }
+
+li.completed {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.task-info { flex: 1; cursor: pointer; }
+.task-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+
+/* Теги категорій */
+.category-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: var(--accent-color);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.task-text { font-size: 16px; font-weight: 500; }
+.task-date { font-size: 12px; color: #888; }
+
+.delete-btn { background: none; color: #dc3545; border: none; font-size: 18px; cursor: pointer; }
+.delete-btn:hover { color: #a71d2a; }
